@@ -501,6 +501,92 @@
         margin-top: 1rem;
       }
     }
+
+    /* ---------- Book collections ---------- */
+
+    .book-collection + .book-collection {
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .collection-head {
+      margin-bottom: 1.5rem;
+    }
+
+    .collection-head h3 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.025em;
+      margin-bottom: 0.6rem;
+    }
+
+    .collection-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* ---------- Collection grids ---------- */
+
+    .books.children {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .books.nonfiction {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* ---------- Book covers ---------- */
+
+    .book-cover {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 1.25rem;
+    }
+
+    .children .book-cover {
+      aspect-ratio: 1 / 1;
+      max-width: 340px;
+      margin-inline: auto;
+    }
+
+    /* ---------- Series information ---------- */
+
+    .book-series {
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    /* ---------- Responsive layout ---------- */
+
+    @media (max-width: 850px) {
+      .books.nonfiction {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .books.children,
+      .books.nonfiction {
+        grid-template-columns: 1fr;
+      }
+
+      .book-cover {
+        max-width: 340px;
+        margin-inline: auto;
+      }
+
+      .book-collection + .book-collection {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+      }
+    }
   </style>
 </head>
 
@@ -535,43 +621,142 @@
     <section id="books">
       <div class="section-head">
         <h2>Books</h2>
-        <p>Thoughtful, compact books for scholars, seekers, and lifelong learners.</p>
+        <p>Books for curious minds and lifelong learners.</p>
       </div>
 
-      <div class="books">
-        <article class="book">
-          <div>
-            <div><img src="./letterstoayoungresearcher.png" width="100%" alt="Letters to a Young Researcher" /></div>
-            <h3>Letters to a Young Researcher</h3>
-            <p>A reflective guide for students, scholars, and anyone learning how to find their voice in research.</p>
-          </div>
-          <div>
-            <div class="status"><a href="https://amzn.to/4eSIbOR">Available Now</a></div>
-            <div class="book-actions">
-              <a class="text-link" href="reader-copy.html">Request a reader copy</a>
-              <a class="text-link" href="submit-review.html">Share a review</a>
+      <!-- Children's Books -->
+      <div class="book-collection">
+        <div class="collection-head">
+          <h3>Children’s Books</h3>
+          <p>Explore mathematics through imagination, 
+             adventure, and problem-solving.</p>
+        </div>
+
+        <div class="books children">
+
+          <article class="book">
+            <div>
+              <img class="book-cover"
+                   src="./covers/attackofthequadraticminions.png"
+                   alt="Attack of the Quadratic Minions" />
+
+              <div class="book-series">
+                Math World Adventures · Storybook Edition
+              </div>
+
+              <h3>Attack of the Quadratic Minions</h3>
+              <p>
+                Math World needs a hero! Join an adventure
+                to rescue twin princesses and discover the
+                quadratic formula along the way.
+              </p>
             </div>
-          </div>
-        </article>
 
-        <article class="book">
-          <div>
-            <div><img src="./localoptimization.png" width="100%" alt="Local Optimization" /></div>
-            <h3>Local Optimization</h3>
-            <p>A short memoir on decision-making for imperfect information and imperfect lives.</p>
-          </div>
-          <div class="status"><a href="https://amzn.to/4gLk6fm">Available Now</a></div>
-        </article>
+            <div class="status">
+              <a href="https://www.amazon.com/dp/B0HXQ3KRRD">Available Now</a>
+            </div>
+          </article>
 
-        <article class="book">
-          <div>
-            <!-- <div class="cover">Advice I Borrowed<br>and Kept</div> -->
-            <div><img src="./adviceiborrowedandkept.png" width="100%" alt="Advice I Borrowed and Kept" /></div>
-            <h3>Advice I Borrowed and Kept</h3>
-            <p>Common, rare, and severe side effects of life advice</p>
-          </div>
-          <div class="status">Coming Soon</div>
-        </article>
+          <article class="book">
+            <div>
+              <img class="book-cover"
+                   src="./covers/myfirstquadraticequation.png"
+                   alt="My First Quadratic Equation" />
+
+              <div class="book-series">
+                Math World Adventures · Quick Start Edition
+              </div>
+
+              <h3>My First Quadratic Equation</h3>
+              <p>
+                A playful, step-by-step introduction to
+                solving quadratic equations, written by
+                an 11-year-old for curious young learners.
+              </p>
+            </div>
+
+            <div class="status">
+              <a href="https://www.amazon.com/dp/B0HWZDJPLF">Available Now</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Reflective Nonfiction -->
+      <div class="book-collection">
+        <div class="collection-head">
+          <h3>Reflective Nonfiction</h3>
+          <p>Perspectives on scholarship, work, and life.</p>
+        </div>
+
+        <div class="books nonfiction">
+
+          <article class="book">
+            <div>
+              <img class="book-cover"
+                   src="./covers/letterstoayoungresearcher.png"
+                   alt="Letters to a Young Researcher" />
+
+              <h3>Letters to a Young Researcher</h3>
+              <p>
+                A reflective guide for students, scholars,
+                and anyone learning how to find their voice
+                in research.
+              </p>
+            </div>
+
+            <div>
+              <div class="status">
+                <a href="https://amzn.to/4eSIbOR">Available Now</a>
+              </div>
+
+              <div class="book-actions">
+                <a class="text-link" href="reader-copy.html">
+                  Request a reader copy
+                </a>
+                <a class="text-link" href="submit-review.html">
+                  Share a review
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book">
+            <div>
+              <img class="book-cover"
+                   src="./covers/localoptimization.png"
+                   alt="Local Optimization" />
+
+              <h3>Local Optimization</h3>
+              <p>
+                A short memoir on decision-making for
+                imperfect information and imperfect lives.
+              </p>
+            </div>
+
+            <div class="status">
+              <a href="https://amzn.to/4gLk6fm">Available Now</a>
+            </div>
+          </article>
+
+          <article class="book">
+            <div>
+              <img class="book-cover"
+                   src="./covers/adviceiborrowedandkept.png"
+                   alt="Advice I Borrowed and Kept" />
+
+              <h3>Advice I Borrowed and Kept</h3>
+              <p>
+                Common, rare, and severe side effects
+                of life advice.
+              </p>
+            </div>
+
+            <div class="status">Forthcoming</div>
+          </article>
+
+        </div>
       </div>
     </section>
 
